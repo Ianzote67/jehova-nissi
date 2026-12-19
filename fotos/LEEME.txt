@@ -1,0 +1,22 @@
+FOTOS DE LA PÁGINA
+==================
+Las fotos actuales son de muestra. Para cambiar una, guarda la nueva con
+el MISMO nombre en esta carpeta y borra la anterior.
+
+  portada.png        Foto grande del inicio (recortada, fondo transparente)
+  sopes.jpg          Arriba de Huaraches, Quesadillas, Tlacoyos y Sopes
+  tacos-suaves.png   Plato de tacos suaves (recortado, fondo transparente)
+  pambazos.jpg       Junto a Pambazos
+  tacos-dorados.jpg  Junto a Flautas y Tacos dorados
+  logo.png           Logo del final de la página
+
+Foto de cada platillo (se ve al tocar "Agregar"):
+  Guarda la foto con el nombre del platillo, en minúsculas, sin acentos y con
+  guiones: huaraches.jpg, quesadillas.jpg, tlacoyos.jpg, sopes.jpg,
+  gorditas.jpg, tacos-suaves.png, tostadas.jpg, empanadas.jpg, flautas.jpg,
+  tacos-dorados.jpg, pambazos.jpg
+  Si un platillo no tiene foto, simplemente no se muestra. No hay que tocar
+  el código.
+
+Tamaño recomendado: 1200 px de ancho, en .jpg. Para recortes con fondo
+transparente usa .png.
