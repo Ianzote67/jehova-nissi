@@ -1,0 +1,164 @@
+{
+  "moneda": "MXN",
+  "antojitos": [
+    {
+      "nombre": "Huaraches",
+      "precio": 60,
+      "guisos": [
+        "Carne asada",
+        "Tinga de pollo",
+        "Tinga de res",
+        "Champiñón",
+        "Chicharrón"
+      ],
+      "combinado_dos_guisos": 70
+    },
+    {
+      "nombre": "Quesadillas",
+      "precio": 45,
+      "guisos": [
+        "Carne asada",
+        "Tinga de pollo",
+        "Tinga de res",
+        "Champiñón",
+        "Chicharrón"
+      ],
+      "combinado_dos_guisos": 50
+    },
+    {
+      "nombre": "Tlacoyos",
+      "precio": 35,
+      "guisos": [
+        "Carne asada",
+        "Tinga de pollo",
+        "Tinga de res",
+        "Champiñón",
+        "Chicharrón"
+      ],
+      "combinado_dos_guisos": 40
+    },
+    {
+      "nombre": "Sopes",
+      "precio": 45,
+      "guisos": [
+        "Carne asada",
+        "Tinga de pollo",
+        "Tinga de res",
+        "Champiñón",
+        "Chicharrón"
+      ],
+      "combinado_dos_guisos": 50
+    },
+    {
+      "nombre": "Gorditas",
+      "precio": 45,
+      "guisos": [
+        "Chicharrón prensado",
+        "Tinga de pollo",
+        "Tinga de res",
+        "Champiñón",
+        "Chicharrón",
+        "Carne asada"
+      ]
+    },
+    {
+      "nombre": "Tacos suaves",
+      "precio": 18,
+      "incluye": "cada uno",
+      "guisos": [
+        "Carne asada",
+        "Tinga de pollo",
+        "Tinga de res",
+        "Champiñón",
+        "Chicharrón",
+        "Puerco en chile morita"
+      ]
+    },
+    {
+      "nombre": "Tostadas",
+      "precio": 35,
+      "incluye": "3 piezas",
+      "guisos": [
+        "Tinga de pollo",
+        "Tinga de res",
+        "Champiñón",
+        "Chicharrón",
+        "Carne asada"
+      ]
+    },
+    {
+      "nombre": "Empanadas",
+      "precio": 35,
+      "incluye": "3 piezas",
+      "guisos": [
+        "Tinga de pollo",
+        "Tinga de res",
+        "Champiñón",
+        "Chicharrón",
+        "Carne asada"
+      ]
+    },
+    {
+      "nombre": "Flautas",
+      "precio": 45,
+      "incluye": "3 piezas",
+      "guisos": [
+        "Tinga de pollo",
+        "Tinga de res",
+        "Champiñón",
+        "Chicharrón",
+        "Carne asada"
+      ]
+    },
+    {
+      "nombre": "Tacos dorados",
+      "precio": 35,
+      "incluye": "4 piezas",
+      "guisos": [
+        "Tinga de pollo",
+        "Tinga de res",
+        "Champiñón",
+        "Chicharrón",
+        "Carne asada"
+      ]
+    },
+    {
+      "nombre": "Pambazos",
+      "precio": 40,
+      "guisos": [
+        "Papa con chorizo",
+        "Tinga de pollo",
+        "Tinga de res",
+        "Champiñón",
+        "Chicharrón",
+        "Carne asada"
+      ]
+    }
+  ],
+  "bebidas": [
+    {
+      "nombre": "Agua natural",
+      "precio": 20
+    },
+    {
+      "nombre": "Jarra de agua",
+      "precio": 50
+    },
+    {
+      "nombre": "Refresco",
+      "precio": 20
+    },
+    {
+      "nombre": "Café",
+      "precio": 20
+    },
+    {
+      "nombre": "Chocolate",
+      "precio": 35
+    },
+    {
+      "nombre": "Té",
+      "precio": 15
+    }
+  ]
+}
