@@ -968,7 +968,7 @@ function iniciarAntojo() {
 function partirLetras(el) {
   if (el.dataset.partido) return;
   el.dataset.partido = "1";
-  el.setAttribute("aria-label", el.textContent.trim().replace(/\s+/g, " "));
+  el.setAttribute("aria-label", (el.innerText || el.textContent).trim().replace(/\s+/g, " "));
   el.classList.add("letras");
   let i = 0;
   const partir = nodo => [...nodo.childNodes].forEach(n => {
