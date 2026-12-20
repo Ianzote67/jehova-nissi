@@ -163,6 +163,8 @@ a{color:inherit;text-underline-offset:.18em;text-decoration-thickness:.08em}
 .grupo-oscuro{background:var(--carbon);color:var(--blanco)}
 .grupo-amarillo{background:var(--amarillo);color:var(--carbon)}
 .grupo-claro{background:var(--blanco);color:var(--carbon)}
+.etiqueta-foto{position:absolute;right:10px;bottom:10px;z-index:2;padding:4px 8px;border-radius:3px;background:rgba(32,37,45,.74);color:var(--blanco);font-family:var(--texto);font-size:.75rem;font-weight:700;letter-spacing:.02em;line-height:1.2;pointer-events:none}
+.foto-banda,.partido-foto,.hoja-foto{position:relative}
 .foto-banda{aspect-ratio:16/10;max-height:60svh;width:100%;overflow:hidden;background:var(--carbon-2)}
 .foto-banda img{width:100%;height:100%;object-fit:cover}
 @media (min-width:900px){.foto-banda{aspect-ratio:21/9}}
@@ -760,13 +762,16 @@ const CONFIG = {
 
 /* Orden y acomodo del menú, igual que la carta. Los precios y guisos salen de menu.json. */
 const ACOMODO = [
-  { estilo: "oscuro",    foto: "fotos/sopes.jpg",         fotoAlt: "Sopes en el comal",     platillos: ["Huaraches", "Quesadillas", "Tlacoyos", "Sopes"] },
+  { estilo: "oscuro",    foto: "fotos/sopes.jpg",         fotoAlt: "Sopes con lechuga, queso y jitomate", platillos: ["Huaraches", "Quesadillas", "Tlacoyos", "Sopes"] },
   { estilo: "destacado", foto: "fotos/tacos-suaves.png",  fotoAlt: "Tacos suaves en plato", platillos: ["Tacos suaves"] },
   { estilo: "columnas",   fotos: { "Gorditas": "fotos/gorditas.jpg" },                       platillos: ["Gorditas", "Tostadas", "Empanadas"] },
   { estilo: "partido",   foto: "fotos/pambazos.jpg",      fotoAlt: "Pambazo",               platillos: ["Pambazos"] },
   { estilo: "compacto",  foto: "fotos/tacos-dorados.jpg", fotoAlt: "Tacos dorados con lechuga y queso", platillos: ["Flautas", "Tacos dorados"] },
   { estilo: "enchiladas", titulo: "Enchiladas", foto: "fotos/enchiladas-verdes.jpg", fotoPie: "Enchiladas verdes", platillos: ["Enchiladas de mole", "Enchiladas suizas", "Enchiladas verdes"] }
 ];
+/* Fotos sacadas de internet (Pexels, uso libre). Llevan la etiqueta "Foto ilustrativa".
+   Cuando tengas la foto propia del platillo, reemplaza el archivo y bórralo de esta lista. */
+const ILUSTRATIVAS = new Set(["fotos/sopes.jpg", "fotos/quesadillas.jpg", "fotos/tacos-dorados.jpg"]);
 /* Fotos de los extras (si falta una, no se muestra). */
 const FOTOS_EXTRAS = { "Plátano capeado": "fotos/platano-capeado.jpg", "Plátano flameado": "fotos/platano-flameado.jpg" };
 
@@ -882,7 +887,8 @@ function confirmarBoton(nombre) {
 const botonAgregar = p => `<button class="agregar" type="button" data-platillo="${esc(p.nombre)}">${icono("i-mas")}Agregar<span class="oculto"> ${esc(p.nombre)}</span><span class="hecho" aria-hidden="true">${icono("i-listo")}Listo</span></button>`;
 const marca = p => `<span class="en-pedido" data-en-pedido="${esc(p.nombre)}" hidden></span>`;
 const unidad = p => p.incluye ? `<span class="unidad">${esc(p.incluye)}</span>` : "";
-const foto = (g, clase) => g.foto ? `<div class="${clase}"><img src="${g.foto}" alt="${esc(g.fotoAlt || "")}" loading="lazy" decoding="async" onerror="this.parentNode.remove()"></div>` : "";
+const etiqueta = src => ILUSTRATIVAS.has(src) ? `<span class="etiqueta-foto">Foto ilustrativa</span>` : "";
+const foto = (g, clase) => g.foto ? `<div class="${clase}"><img src="${g.foto}" alt="${esc(g.fotoAlt || "")}" loading="lazy" decoding="async" onerror="this.parentNode.remove()">${etiqueta(g.foto)}</div>` : "";
 const idDe = p => `id="p-${slug(p.nombre)}"`;
 /* Foto "pegada con cinta", con el nombre abajo. */
 const pegada = (src, pie, estilo = "", conPie = true) => src ? `<figure class="foto-pegada revela${conPie ? "" : " sin-pie"}" style="${estilo}"><img src="${src}" alt="${esc(pie)}" loading="lazy" decoding="async" onerror="this.closest('figure').remove()">${conPie ? `<figcaption>${esc(pie)}</figcaption>` : ""}</figure>` : "";
@@ -1163,7 +1169,7 @@ function abrirPlatillo(nombre) {
   const base = "fotos/" + slug(p.nombre);
   const img = new Image();
   img.alt = p.nombre;
-  img.onload = () => { if (HP.p !== p) return; caja.appendChild(img); caja.hidden = false; if (img.src.endsWith(".png")) caja.classList.add("recorte"); };
+  img.onload = () => { if (HP.p !== p) return; const png = img.src.endsWith(".png"); caja.appendChild(img); caja.insertAdjacentHTML("beforeend", etiqueta(base + (png ? ".png" : ".jpg"))); caja.hidden = false; if (png) caja.classList.add("recorte"); };
   img.onerror = () => { if (img.src.endsWith(".jpg")) img.src = base + ".png"; };
   img.src = base + ".jpg";
 
