@@ -251,6 +251,20 @@ a{color:inherit;text-underline-offset:.18em;text-decoration-thickness:.08em}
 .bebida .contador.vacio button:hover{background:var(--amarillo-claro)}
 @media (min-width:760px){.bebidas-lista{grid-template-columns:1fr 1fr;column-gap:56px}}
 
+/* Enchiladas */
+.enchiladas{padding-top:clamp(52px,11vw,100px)}
+.titulo-grupo{margin:0;font-family:var(--display);font-weight:900;font-size:clamp(4.2rem,19vw,8.5rem);line-height:.85;letter-spacing:-.015em}
+.grupo-amarillo .fila{border-bottom-color:rgba(32,37,45,.22)}
+.grupo-amarillo .fila .nota{color:var(--carbon)}
+
+/* Extras */
+.extras{background:var(--blanco);color:var(--carbon);padding:clamp(52px,11vw,100px) 0 clamp(48px,10vw,96px)}
+.extras h2{margin:0;font-family:var(--display);font-weight:900;font-size:clamp(4.2rem,19vw,8.5rem);line-height:.85}
+.extras .bebida{border-bottom-color:var(--linea)}
+.extras .bebida .precio{color:var(--carbon)}
+.extras .contador{background:var(--hueso)}
+.extras .contador button:hover{background:var(--linea)}
+
 /* Hoy tenemos */
 .hoy{background:var(--amarillo);padding:clamp(40px,9vw,80px) 0}
 .hoy h2{margin:0;font-family:var(--display);font-weight:900;font-size:clamp(3.6rem,16vw,7rem);line-height:.85}
@@ -537,10 +551,17 @@ dialog.hoja::backdrop{background:rgba(20,23,28,.6);animation:aparece .3s ease-ou
 
     <div id="menu-antojitos"><p class="envoltura" style="padding-block:48px;margin:0;max-width:none;background:var(--carbon);color:var(--sobre-carbon)">Cargando el menú…</p></div>
 
-    <div class="bebidas ancla feston" id="p-bebidas" style="--feston:var(--blanco)">
+    <div class="bebidas ancla feston" id="p-bebidas" style="--feston:var(--amarillo)">
       <div class="envoltura">
         <h2>Bebidas</h2>
         <ul class="bebidas-lista" id="menu-bebidas"></ul>
+      </div>
+    </div>
+
+    <div class="extras ancla feston" id="p-extras" style="--feston:var(--carbon)" hidden>
+      <div class="envoltura">
+        <h2>Extras</h2>
+        <ul class="bebidas-lista" id="menu-extras"></ul>
       </div>
     </div>
 
@@ -667,7 +688,7 @@ dialog.hoja::backdrop{background:rgba(20,23,28,.6);animation:aparece .3s ease-ou
       <legend>¿Cuántos guisos?</legend>
       <div class="opciones" id="hp-modos"></div>
     </fieldset>
-    <fieldset>
+    <fieldset id="hp-guisos-campo">
       <legend id="hp-legend">Elige el guiso</legend>
       <p class="leyenda-ayuda" id="hp-ayuda"></p>
       <div class="opciones" id="hp-guisos"></div>
@@ -718,7 +739,8 @@ const ACOMODO = [
   { estilo: "destacado", foto: "fotos/tacos-suaves.png",  fotoAlt: "Tacos suaves en plato", platillos: ["Tacos suaves"] },
   { estilo: "columnas",                                                                     platillos: ["Gorditas", "Tostadas", "Empanadas"] },
   { estilo: "partido",   foto: "fotos/pambazos.jpg",      fotoAlt: "Pambazo",               platillos: ["Pambazos"] },
-  { estilo: "compacto",  foto: "fotos/tacos-dorados.jpg", fotoAlt: "Tacos dorados con lechuga y queso", platillos: ["Flautas", "Tacos dorados"] }
+  { estilo: "compacto",  foto: "fotos/tacos-dorados.jpg", fotoAlt: "Tacos dorados con lechuga y queso", platillos: ["Flautas", "Tacos dorados"] },
+  { estilo: "enchiladas", titulo: "Enchiladas", platillos: ["Enchiladas de mole", "Enchiladas suizas", "Enchiladas verdes"] }
 ];
 
 /* ===================================================================== */
@@ -732,6 +754,7 @@ const esc = t => String(t).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;"
 const sinMovimiento = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 function listaGuisos(guisos, conPrefijo) {
+  if (!guisos || !guisos.length) return "";
   const l = guisos.map((g, i) => (i === 0 && !conPrefijo) ? g : g.toLowerCase());
   const t = l.length > 1 ? l.slice(0, -1).join(", ") + " o " + l[l.length - 1] : l[0];
   return (conPrefijo ? "Con " : "") + t + ".";
@@ -834,6 +857,18 @@ const marca = p => `<span class="en-pedido" data-en-pedido="${esc(p.nombre)}" hi
 const unidad = p => p.incluye ? `<span class="unidad">${esc(p.incluye)}</span>` : "";
 const foto = (g, clase) => g.foto ? `<div class="${clase}"><img src="${g.foto}" alt="${esc(g.fotoAlt || "")}" loading="lazy" decoding="async" onerror="this.parentNode.remove()"></div>` : "";
 const idDe = p => `id="p-${slug(p.nombre)}"`;
+const corto = (n, t) => { const r = n.startsWith(t + " ") ? n.slice(t.length + 1) : n; return r.charAt(0).toUpperCase() + r.slice(1); };
+const filaRapida = b => `
+    <li class="bebida">
+      <span class="bebida-nombre">${esc(b.nombre)}</span>
+      <span class="precio cifra">${pesos(b.precio)}</span>
+      <div class="contador vacio" data-bebida="${esc(b.nombre)}">
+        <button type="button" class="menos" aria-label="Uno menos de ${esc(b.nombre)}">${icono("i-menos")}</button>
+        <output class="cifra" aria-live="polite">0</output>
+        <button type="button" class="mas" aria-label="Agregar ${esc(b.nombre)}">${icono("i-mas")}</button>
+      </div>
+    </li>`;
+const rapidos = () => [...MENU.bebidas, ...(MENU.extras || [])];
 
 function pintarMenu() {
   const porNombre = Object.fromEntries(MENU.antojitos.map(p => [p.nombre, p]));
@@ -898,35 +933,46 @@ function pintarMenu() {
           </ul>
         </div>
       </div>`;
+    } else if (g.estilo === "enchiladas") {
+      html += `<div class="grupo-amarillo sobre-amarillo enchiladas ancla feston" style="--feston:var(--blanco)" id="p-${slug(g.titulo)}">
+        <div class="envoltura">
+          <h2 class="titulo-grupo">${esc(g.titulo)}</h2>
+          <ul class="filas">${g.ps.map(p => `
+            <li class="fila revela">
+              <h3>${esc(corto(p.nombre, g.titulo))}</h3>
+              <p class="precio cifra">${pesos(p.precio)}${unidad(p)}</p>
+              <div class="fila-pie">
+                <p class="nota">${esc(listaGuisos(p.guisos))}${marca(p)}</p>
+                ${botonAgregar(p)}
+              </div>
+            </li>`).join("")}
+          </ul>
+        </div>
+      </div>`;
     } else {
       html += `<div class="grupo-claro"><div class="envoltura"><div class="columnas">${g.ps.map(p => `
         <article class="columna ancla revela" ${idDe(p)}>
           <h3>${esc(p.nombre)}</h3>
           <div class="precio-linea"><p class="precio cifra">${pesos(p.precio)}</p>${p.incluye ? `<span class="unidad-suelta">${esc(p.incluye)}</span>` : ""}</div>
-          <p class="guisos">${esc(listaGuisos(p.guisos))}</p>
+          ${p.guisos.length ? `<p class="guisos">${esc(listaGuisos(p.guisos))}</p>` : ""}
           ${botonAgregar(p)}${marca(p)}
         </article>`).join("")}</div></div></div>`;
     }
   }
   $("#menu-antojitos").innerHTML = html;
 
-  $("#menu-bebidas").innerHTML = MENU.bebidas.map(b => `
-    <li class="bebida">
-      <span class="bebida-nombre">${esc(b.nombre)}</span>
-      <span class="precio cifra">${pesos(b.precio)}</span>
-      <div class="contador vacio" data-bebida="${esc(b.nombre)}">
-        <button type="button" class="menos" aria-label="Uno menos de ${esc(b.nombre)}">${icono("i-menos")}</button>
-        <output class="cifra" aria-live="polite">0</output>
-        <button type="button" class="mas" aria-label="Agregar ${esc(b.nombre)}">${icono("i-mas")}</button>
-      </div>
-    </li>`).join("");
+  $("#menu-bebidas").innerHTML = MENU.bebidas.map(filaRapida).join("");
+  const extras = MENU.extras || [];
+  $("#p-extras").hidden = !extras.length;
+  $("#menu-extras").innerHTML = extras.map(filaRapida).join("");
+  $(".pie").style.setProperty("--feston", extras.length ? "var(--blanco)" : "var(--carbon)");
 
   // Barra de platillos: un botón por platillo, en el orden de la página.
-  const orden = grupos.flatMap(g => g.ps);
-  const pista = $("#chips-pista");
-  pista.insertAdjacentHTML("beforeend",
-    orden.map(p => `<button class="chip" type="button" data-ir="p-${slug(p.nombre)}">${esc(p.nombre)}</button>`).join("") +
-    `<button class="chip" type="button" data-ir="p-bebidas">Bebidas</button>`);
+  const orden = grupos.filter(g => g.ps.length).flatMap(g => g.titulo ? [{ id: "p-" + slug(g.titulo), n: g.titulo }] : g.ps.map(p => ({ id: "p-" + slug(p.nombre), n: p.nombre })));
+  orden.push({ id: "p-bebidas", n: "Bebidas" });
+  if (extras.length) orden.push({ id: "p-extras", n: "Extras" });
+  $("#chips-pista").insertAdjacentHTML("beforeend",
+    orden.map(c => `<button class="chip" type="button" data-ir="${c.id}">${esc(c.n)}</button>`).join(""));
   vigilarPlatillos();
   revelar();
 }
@@ -1097,11 +1143,13 @@ function abrirPlatillo(nombre) {
       <label class="opcion"><input type="radio" name="modo" value="2"><span>Dos guisos · ${pesos(p.combinado_dos_guisos)}</span></label>`;
   } else { modo.hidden = true; $("#hp-modos").innerHTML = ""; }
   $("#hp-guisos").innerHTML = "";
+  $("#hp-guisos-campo").hidden = !p.guisos.length;
   pintarHP();
   $("#hoja-platillo").showModal();
 }
 function pintarHP() {
   const p = HP.p, dos = HP.dos, caja = $("#hp-guisos");
+  if (!p.guisos.length) { caja.innerHTML = ""; revisarHP(); return; }
   const marcados = $$("input:checked", caja).map(i => i.value);
   caja.innerHTML = p.guisos.map(g => `
     <label class="opcion"><input type="${dos ? "checkbox" : "radio"}" name="guiso" value="${esc(g)}" ${marcados.includes(g) ? "checked" : ""}><span>${esc(g)}</span></label>`).join("");
@@ -1257,7 +1305,7 @@ function eventos() {
     if (beb) {
       const nombre = beb.closest("[data-bebida]").dataset.bebida;
       if (beb.classList.contains("mas")) {
-        const x = MENU.bebidas.find(z => z.nombre === nombre);
+        const x = rapidos().find(z => z.nombre === nombre);
         agregarLinea({ clave: "bebida:" + nombre, platillo: nombre, nombre, detalle: "", precio: x.precio, cant: 1 }, beb);
       } else cambiarCant("bebida:" + nombre, -1);
       return;
@@ -1307,7 +1355,7 @@ function eventos() {
     if (!r.ok) throw new Error();
     MENU = await r.json();
     PEDIDO.lineas = PEDIDO.lineas.filter(l => {
-      const b = MENU.bebidas.find(x => "bebida:" + x.nombre === l.clave);
+      const b = rapidos().find(x => "bebida:" + x.nombre === l.clave);
       if (b) return b.precio === l.precio;
       const p = MENU.antojitos.find(x => x.nombre === l.platillo);
       return p && (l.precio === p.precio || l.precio === p.combinado_dos_guisos);
