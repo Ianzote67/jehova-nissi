@@ -4,6 +4,7 @@
     {
       "nombre": "Huaraches",
       "precio": 60,
+      "incluye": "por pieza",
       "guisos": [
         "Carne asada",
         "Tinga de pollo",
@@ -17,6 +18,7 @@
     {
       "nombre": "Quesadillas",
       "precio": 50,
+      "incluye": "por pieza",
       "guisos": [
         "Carne asada",
         "Tinga de pollo",
@@ -30,6 +32,7 @@
     {
       "nombre": "Tlacoyos",
       "precio": 35,
+      "incluye": "por pieza",
       "guisos": [
         "Carne asada",
         "Tinga de pollo",
@@ -43,6 +46,7 @@
     {
       "nombre": "Sopes",
       "precio": 45,
+      "incluye": "por pieza",
       "guisos": [
         "Carne asada",
         "Tinga de pollo",
@@ -56,6 +60,7 @@
     {
       "nombre": "Gorditas",
       "precio": 45,
+      "incluye": "por pieza",
       "guisos": [
         "Chicharrón prensado",
         "Tinga de pollo",
@@ -135,6 +140,7 @@
     {
       "nombre": "Pambazos",
       "precio": 45,
+      "incluye": "por pieza",
       "guisos": [
         "Papa con chorizo",
         "Tinga de pollo",
@@ -164,15 +170,18 @@
   "bebidas": [
     {
       "nombre": "Vaso de agua fresca",
-      "precio": 25
+      "precio": 25,
+      "nota": "Sabor del día"
     },
     {
-      "nombre": "Jarra chica de agua fresca",
-      "precio": 60
+      "nombre": "Jarra de agua fresca",
+      "precio": 60,
+      "nota": "Sabor del día"
     },
     {
-      "nombre": "Jarra grande de agua fresca",
-      "precio": 80
+      "nombre": "Jarra de agua de fresa",
+      "precio": 80,
+      "nota": "Cuando hay fresa"
     },
     {
       "nombre": "Refresco",

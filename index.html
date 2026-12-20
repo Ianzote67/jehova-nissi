@@ -234,6 +234,7 @@ a{color:inherit;text-underline-offset:.18em;text-decoration-thickness:.08em}
 .bebidas-lista{list-style:none;margin:clamp(20px,5vw,36px) 0 0;padding:0;display:grid}
 .bebida{display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:16px;min-height:72px;padding:10px 0;border-bottom:1px solid var(--carbon-3)}
 .bebida-nombre{font-size:1.3rem;font-weight:600}
+.bebida-nota{display:block;margin-top:2px;font-size:.95rem;font-weight:500;color:var(--amarillo)}
 .bebida .precio{font-size:2.8rem;color:var(--blanco)}
 .contador{display:inline-flex;align-items:center;border-radius:4px;background:var(--carbon-2)}
 .contador button{width:48px;height:48px;display:grid;place-items:center;border:0;background:transparent;cursor:pointer;border-radius:4px;color:inherit;transition:background-color .2s}
@@ -390,6 +391,27 @@ legend{padding:0;font-family:var(--display);font-weight:800;font-size:1.6rem;lin
 .bq-platos span{font-style:italic;font-weight:500;font-size:1.22rem;line-height:1.3;color:var(--tinta-suave-b)}
 .bq-paso{display:flex;align-items:center;justify-content:center;gap:10px;margin:18px 0 4px;font-family:"Cinzel",serif;font-size:.82rem;letter-spacing:.18em;text-transform:uppercase;color:var(--dorado-texto)}
 .bq-paso i{display:grid;place-items:center;width:26px;height:26px;border:1px solid var(--dorado);border-radius:50%;font-style:normal;font-size:.78rem;letter-spacing:0}
+.bq-elige{display:grid;gap:8px;max-width:440px;margin:0 auto;text-align:left}
+.bq-elige label{position:relative;display:grid;gap:2px;min-height:56px;align-content:center;padding:12px 16px 12px 54px;border:1px solid var(--piedra);background:#fff;cursor:pointer;transition:border-color .25s,background-color .25s}
+.bq-elige label::before{content:"";position:absolute;left:18px;top:50%;width:20px;height:20px;margin-top:-10px;border:1px solid var(--dorado);border-radius:50%;background:#fff;transition:box-shadow .25s,background-color .25s}
+.bq-elige label:hover{border-color:var(--dorado)}
+.bq-elige label:has(input:checked){border-color:var(--dorado);background:var(--marfil)}
+.bq-elige label:has(input:checked)::before{background:var(--dorado);box-shadow:inset 0 0 0 4px #fff}
+.bq-elige label:has(input:focus-visible){outline:2px solid var(--dorado-texto);outline-offset:3px}
+.bq-elige input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
+.bq-elige b{font-family:"Cinzel",serif;font-weight:600;font-size:1.05rem;letter-spacing:.06em;text-transform:uppercase;color:var(--tinta)}
+.bq-elige i{font-weight:500;font-size:1.18rem;line-height:1.3;color:var(--tinta-suave-b)}
+.bq-entra{animation:bqEntra .45s ease both}
+@keyframes bqEntra{from{opacity:0;transform:translateY(12px)}}
+@media (prefers-reduced-motion:reduce){.bq-entra{animation:none}}
+.bq-resumen{margin:40px auto 0;max-width:440px;padding:22px 22px 24px;border:1px solid var(--tinta);background:var(--marfil);text-align:left}
+.bq-resumen-titulo{margin:0 0 8px;font-family:"Cinzel",serif;font-size:.85rem;letter-spacing:.18em;text-transform:uppercase;color:var(--dorado-texto)}
+.bq-resumen ul,.bq-elegido{list-style:none;margin:0 0 18px;padding:0;display:grid;gap:6px;font-size:1.25rem;line-height:1.3}
+.bq-resumen b,.bq-elegido b{font-weight:700}
+.bq-resumen .bq-boton{width:100%}
+.bq-elegido{margin:0;color:var(--marfil)}
+.bq-elegido .vacio-txt{font-style:italic;color:#CFC5B6}
+.bq-cambiar{justify-self:start;font-family:"Cinzel",serif;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--dorado-claro);text-underline-offset:4px}
 .bq-texto{margin:0 auto;max-width:22em;font-weight:600;font-size:1.3rem;line-height:1.35}
 .bq-nota{margin:14px 0 0;display:flex;justify-content:center;flex-wrap:wrap;align-items:center;gap:8px;font-family:var(--texto);font-size:.88rem;font-weight:650;color:var(--tinta-suave-b)}
 
@@ -797,41 +819,22 @@ dialog.hoja::backdrop{background:rgba(20,23,28,.6);animation:aparece .3s ease-ou
           <section class="bq-bloque" aria-labelledby="bq-h-plato">
             <figure class="bq-foto"><img src="fotos/banquete-plato-principal.webp" alt="Rollo de pollo relleno servido en plato con puré y verduras" width="1200" height="750" loading="lazy" decoding="async" onerror="this.closest('figure').remove()"><span class="etiqueta-foto">Foto ilustrativa</span></figure>
             <h4 class="bq-tiempo" id="bq-h-plato">Plato principal</h4>
-            <p class="bq-indicacion">Elige una opción</p>
-            <ul class="bq-platos">
-              <li><b>Navideño</b><span>Piña, jamón, nuez, tocino y queso manchego</span></li>
-              <li><b>Champiñón</b><span>Queso manchego, jamón y champiñón</span></li>
-              <li><b>Espinaca</b><span>Jamón, queso manchego y espinaca</span></li>
-            </ul>
+            <p class="bq-indicacion">Toca una opción</p>
+            <div class="bq-elige" role="radiogroup" aria-labelledby="bq-h-plato" id="bq-platos"></div>
           </section>
+          <!-- Aquí aparecen los rellenos, versiones y complementos del plato que elijan (datos en BANQUETE, en el código) -->
+          <div id="bq-detalle"></div>
 
-          <section class="bq-bloque" aria-labelledby="bq-h-pasta">
-            <figure class="bq-foto"><img src="fotos/banquete-pasta.webp" alt="Espagueti en salsa blanca" width="1200" height="750" loading="lazy" decoding="async" onerror="this.closest('figure').remove()"><span class="etiqueta-foto">Foto ilustrativa</span></figure>
-            <h4 class="bq-tiempo" id="bq-h-pasta">Primer complemento</h4>
-            <p class="bq-indicacion">Pasta</p>
-            <p class="bq-paso"><i>1</i>Elige tu pasta</p>
-            <ul class="bq-platos">
-              <li><b>Espagueti</b></li>
-              <li><b>Fusilli</b></li>
-            </ul>
-            <p class="bq-paso"><i>2</i>Elige tu salsa</p>
-            <ul class="bq-platos">
-              <li><b>Verde</b><span>Chile poblano</span></li>
-              <li><b>Blanca</b><span>Tocino y jamón</span></li>
-              <li><b>Amarilla</b><span>Mostaza con mayonesa y crema</span></li>
-            </ul>
-          </section>
+          <div class="bq-resumen" id="bq-resumen" hidden>
+            <p class="bq-resumen-titulo">Tu menú</p>
+            <ul id="bq-resumen-lista"></ul>
+            <a class="bq-boton" href="#bq-cotizar" data-bq-ir="bq-cotizar">Seguir con mi evento</a>
+          </div>
 
-          <section class="bq-bloque" aria-labelledby="bq-h-compl">
-            <figure class="bq-foto"><img src="fotos/banquete-complementos.webp" alt="Papas rellenas gratinadas" width="1200" height="750" loading="lazy" decoding="async" onerror="this.closest('figure').remove()"><span class="etiqueta-foto">Foto ilustrativa</span></figure>
-            <h4 class="bq-tiempo" id="bq-h-compl">Segundo complemento</h4>
-            <p class="bq-indicacion">Elige uno</p>
-            <ul class="bq-platos">
-              <li><b>Verduras gratinadas</b></li>
-              <li><b>Papa rellena</b></li>
-              <li><b>Soufflé de papa</b></li>
-              <li><b>Puré de camote o de papa</b></li>
-            </ul>
+          <section class="bq-bloque" aria-labelledby="bq-h-loza">
+            <h4 class="bq-tiempo" id="bq-h-loza">Renta de loza</h4>
+            <p class="bq-texto">Platos, vasos, tenedores y cucharas para tu evento.</p>
+            <p class="bq-nota"><span class="pendiente">Pendiente</span> Precio de renta de loza</p>
           </section>
 
           <svg class="bq-linea" style="margin-top:34px" aria-hidden="true"><use href="#i-floron"/></svg>
@@ -865,6 +868,17 @@ dialog.hoja::backdrop{background:rgba(20,23,28,.6);animation:aparece .3s ease-ou
               <label class="bq-opcion"><input type="radio" name="bq-personas" value="100"><span>100</span></label>
               <label class="bq-opcion"><input type="radio" name="bq-personas" value="200"><span>200</span></label>
               <label class="bq-opcion"><input type="radio" name="bq-personas" value="300"><span>300</span></label>
+            </div>
+          </fieldset>
+          <div class="bq-campo">
+            <p class="bq-pregunta" id="bq-menu-t">Tu menú</p>
+            <ul class="bq-elegido" id="bq-elegido" aria-labelledby="bq-menu-t"></ul>
+            <a class="bq-cambiar" href="#bq-menu" data-bq-ir="bq-menu" id="bq-cambiar">Elegir mi menú</a>
+          </div>
+          <fieldset class="bq-campo">
+            <legend class="bq-pregunta">Renta de loza</legend>
+            <div class="bq-opciones">
+              <label class="bq-opcion"><input type="checkbox" id="bq-loza"><span>También quiero rentar loza</span></label>
             </div>
           </fieldset>
           <div class="bq-dos">
@@ -1015,6 +1029,8 @@ const telLink = t => "tel:+52" + t.replace(/\D/g, "");
 const icono = id => `<svg class="icono" aria-hidden="true"><use href="#${id}"/></svg>`;
 const esc = t => String(t).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const sinMovimiento = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const abrirWhatsApp = lineas => window.open(`https://wa.me/${CONFIG.whatsapp.replace(/\D/g, "")}?text=${encodeURIComponent(lineas.filter(l => l !== null).join("\n"))}`, "_blank", "noopener");
+const hoyISO = () => new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10);
 
 function listaGuisos(guisos, conPrefijo) {
   if (!guisos || !guisos.length) return "";
@@ -1122,7 +1138,7 @@ const pegada = (src, pie, estilo = "", conPie = true) => src ? `<figure class="f
 const corto = (n, t) => { const r = n.startsWith(t + " ") ? n.slice(t.length + 1) : n; return r.charAt(0).toUpperCase() + r.slice(1); };
 const filaRapida = b => `
     <li class="bebida">
-      <span class="bebida-nombre">${esc(b.nombre)}</span>
+      <span class="bebida-nombre">${esc(b.nombre)}${b.nota ? `<small class="bebida-nota">${esc(b.nota)}</small>` : ""}</span>
       <span class="precio cifra">${pesos(b.precio)}</span>
       <div class="contador vacio" data-bebida="${esc(b.nombre)}">
         <button type="button" class="menos" aria-label="Uno menos de ${esc(b.nombre)}">${icono("i-menos")}</button>
@@ -1357,6 +1373,91 @@ function fechaBonita(v) {
   const d = new Date(v + "T12:00:00");
   return isNaN(d) ? v : d.toLocaleDateString("es-MX", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
 }
+/* Menú de banquete para elegir. Para agregar opciones, cámbialas aquí.
+   Lo que el dueño todavía no nos da queda como "pendiente". */
+const BANQUETE = {
+  platos: [
+    { nombre: "Lomo", indicacion: "Elige el relleno", junta: "relleno", con: true,
+      opciones: [["Navideño", "Piña, jamón, nuez, tocino y queso manchego"], ["Champiñón", "Queso manchego, jamón y champiñón"], ["Espinaca", "Jamón, queso manchego y espinaca"]] },
+    { nombre: "Pechuga rellena", indicacion: "Elige el relleno", junta: "relleno", con: true,
+      opciones: [], pendiente: "Rellenos de la pechuga" },
+    { nombre: "Pollo", indicacion: "Elige cómo lo quieres",
+      opciones: [["Enchilado"], ["Horneado"], ["A la piña"], ["En salsa roja"], ["En salsa verde"]], pendiente: "Complementos del pollo" },
+    { nombre: "Pierna enchilada", opciones: [], pendiente: "Complementos de la pierna" },
+    { nombre: "Carne de puerco", indicacion: "Elige la salsa",
+      opciones: [["En chile morita"], ["En salsa roja"], ["En salsa verde"]], pendiente: "Complementos y otras versiones de la carne de puerco" },
+    { nombre: "Barbacoa de res", incluye: "con codito y frijoles", opciones: [] }
+  ],
+  pastas: [["Espagueti"], ["Fusilli"]],
+  salsas: [["Verde", "Chile poblano"], ["Blanca", "Tocino y jamón"], ["Amarilla", "Mostaza con mayonesa y crema"]],
+  segundo: [["Verduras gratinadas"], ["Papa rellena"], ["Soufflé de papa"], ["Puré de camote o de papa"]]
+};
+const elegidoBq = n => $(`input[name=${n}]:checked`)?.value || "";
+const opcionesBq = (n, lista, titulo) =>
+  `<div class="bq-elige" role="radiogroup" aria-labelledby="${titulo}">${lista.map(([v, d]) =>
+    `<label><input type="radio" name="${n}" value="${esc(v)}"><b>${esc(v)}</b>${d ? `<i>${esc(d)}</i>` : ""}</label>`).join("")}</div>`;
+const pendienteBq = txt => `<p class="bq-nota"><span class="pendiente">Pendiente</span> ${esc(txt)}</p>`;
+const fotoBq = (src, alt) => `<figure class="bq-foto"><img src="fotos/${src}" alt="${alt}" width="1200" height="750" decoding="async" onerror="this.closest('figure').remove()"><span class="etiqueta-foto">Foto ilustrativa</span></figure>`;
+
+function pintarDetalleBq() {
+  const p = BANQUETE.platos.find(x => x.nombre === elegidoBq("bq-plato"));
+  const caja = $("#bq-detalle");
+  if (!p) { caja.innerHTML = ""; return; }
+  let html = `<section class="bq-bloque bq-entra" aria-labelledby="bq-h-var">
+      <h4 class="bq-tiempo" id="bq-h-var">${esc(p.nombre)}</h4>
+      ${p.opciones.length ? `<p class="bq-indicacion">${esc(p.indicacion)}</p>${opcionesBq("bq-variante", p.opciones, "bq-h-var")}` : ""}
+      ${p.incluye ? `<p class="bq-texto">${esc(p.incluye.charAt(0).toUpperCase() + p.incluye.slice(1))}.</p>` : ""}
+      ${p.pendiente ? pendienteBq(p.pendiente) : ""}
+    </section>`;
+  if (p.con) html += `
+    <section class="bq-bloque bq-entra" aria-labelledby="bq-h-pasta">
+      ${fotoBq("banquete-pasta.webp", "Espagueti en salsa blanca")}
+      <h4 class="bq-tiempo" id="bq-h-pasta">Primer complemento</h4>
+      <p class="bq-indicacion">Pasta</p>
+      <p class="bq-paso" id="bq-h-pasta1"><i>1</i>Elige tu pasta</p>
+      ${opcionesBq("bq-pasta", BANQUETE.pastas, "bq-h-pasta1")}
+      <p class="bq-paso" id="bq-h-salsa"><i>2</i>Elige tu salsa</p>
+      ${opcionesBq("bq-salsa", BANQUETE.salsas, "bq-h-salsa")}
+    </section>
+    <section class="bq-bloque bq-entra" aria-labelledby="bq-h-compl">
+      ${fotoBq("banquete-complementos.webp", "Papas rellenas gratinadas")}
+      <h4 class="bq-tiempo" id="bq-h-compl">Segundo complemento</h4>
+      <p class="bq-indicacion">Elige uno</p>
+      ${opcionesBq("bq-segundo", BANQUETE.segundo, "bq-h-compl")}
+    </section>`;
+  caja.innerHTML = html;
+}
+// Lo que eligió, en renglones: [["Plato principal", "Lomo, relleno Navideño"], ...]
+function menuElegidoBq() {
+  const p = BANQUETE.platos.find(x => x.nombre === elegidoBq("bq-plato"));
+  if (!p) return [];
+  const v = elegidoBq("bq-variante"), falta = "por elegir";
+  const plato = p.nombre + (p.incluye ? " " + p.incluye : "") + (v ? (p.junta ? `, ${p.junta} ${v}` : ` ${v.toLowerCase()}`) : p.opciones.length ? ` (${p.junta || "versión"} ${falta})` : "");
+  const r = [["Plato principal", plato]];
+  if (p.con) {
+    const pasta = elegidoBq("bq-pasta"), salsa = elegidoBq("bq-salsa");
+    r.push(["Pasta", pasta && salsa ? `${pasta} en salsa ${salsa.toLowerCase()}` : pasta ? `${pasta} (salsa ${falta})` : salsa ? `Salsa ${salsa.toLowerCase()} (pasta ${falta})` : falta]);
+    r.push(["Segundo complemento", elegidoBq("bq-segundo") || falta]);
+  }
+  return r;
+}
+function pintarResumenBq() {
+  const r = menuElegidoBq();
+  const li = r.map(([k, v]) => `<li><b>${esc(k)}:</b> ${esc(v)}</li>`).join("");
+  $("#bq-resumen").hidden = !r.length;
+  $("#bq-resumen-lista").innerHTML = li;
+  $("#bq-elegido").innerHTML = li || `<li class="vacio-txt">Todavía no lo eliges. Puedes elegirlo arriba o platicarlo después.</li>`;
+  $("#bq-cambiar").textContent = r.length ? "Cambiar mi menú" : "Elegir mi menú";
+}
+function iniciarMenuBq() {
+  $("#bq-platos").innerHTML = opcionesBq("bq-plato", BANQUETE.platos.map(p => [p.nombre, p.incluye ? p.incluye.charAt(0).toUpperCase() + p.incluye.slice(1) : ""]), "bq-h-plato").replace(/^<div[^>]*>|<\/div>$/g, "");
+  $(".bq-carta").addEventListener("change", e => {
+    if (e.target.name === "bq-plato") pintarDetalleBq();
+    pintarResumenBq();
+  });
+  pintarResumenBq();
+}
+
 function cotizarBanquete(ev) {
   ev.preventDefault();
   const aviso = $("#bq-aviso");
@@ -1365,21 +1466,29 @@ function cotizarBanquete(ev) {
   const falta = !tipo ? ["Elige qué celebras.", $("input[name=bq-tipo]")]
     : !personas ? ["Elige cuántas personas.", $("input[name=bq-personas]")]
     : !fecha ? ["Escribe la fecha del evento.", $("#bq-fecha")]
+    : fecha < hoyISO() ? ["Esa fecha ya pasó. Elige la fecha de tu evento.", $("#bq-fecha")]
     : !nombre ? ["Escribe tu nombre.", $("#bq-nombre")] : null;
   if (falta) { aviso.hidden = false; aviso.textContent = falta[0]; falta[1].focus(); return; }
   aviso.hidden = true;
-  const msj = [
-    "Hola, quiero informes para un banquete.",
-    "",
-    `Evento: ${tipo.value}`,
-    `Personas: ${personas.value}`,
-    `Fecha: ${fechaBonita(fecha)}`,
-    lugar ? `Lugar: ${lugar}` : "",
-    `Nombre: ${nombre}`,
-    nota ? `Nota: ${nota}` : ""
-  ].filter((l, i) => l || i === 1).join("\n");
   if (!CONFIG.whatsapp) { aviso.hidden = false; aviso.textContent = "Llama a uno de los teléfonos de abajo para pedir informes."; return; }
-  window.open(`https://wa.me/${CONFIG.whatsapp.replace(/\D/g, "")}?text=${encodeURIComponent(msj)}`, "_blank", "noopener");
+  const menu = menuElegidoBq();
+  abrirWhatsApp([
+    "Hola 👋 Quiero cotizar un *banquete* con Antojitos Jehová Nissi.",
+    "",
+    "🥂 *MI EVENTO*",
+    `🎉 *Evento:* ${tipo.value}`,
+    `👥 *Personas:* ${personas.value}`,
+    `📅 *Fecha:* ${fechaBonita(fecha)}`,
+    lugar ? `📍 *Lugar:* ${lugar}` : null,
+    `🙋 *Nombre:* ${nombre}`,
+    "",
+    "🍽️ *MI MENÚ*",
+    ...(menu.length ? menu.map(([k, v]) => `▪️ *${k}:* ${v}`) : ["Todavía no lo elijo, me gustaría que me orienten."]),
+    ...($("#bq-loza").checked ? ["", "🍴 *Renta de loza:* sí, platos, vasos, tenedores y cucharas"] : []),
+    ...(nota ? ["", `📝 *Nota:* ${nota}`] : []),
+    "",
+    "¡Quedo pendiente de la cotización, gracias! 🙌"
+  ]);
 }
 
 /* ---------- Hoja del platillo ---------- */
@@ -1397,8 +1506,7 @@ function abrirPlatillo(nombre) {
   const base = "fotos/" + slug(p.nombre);
   const img = new Image();
   img.alt = p.nombre;
-  img.onload = () => { if (HP.p !== p) return; const png = img.src.endsWith(".png"); caja.appendChild(img); caja.insertAdjacentHTML("beforeend", etiqueta(base + (png ? ".png" : ".jpg"))); caja.hidden = false; if (png) caja.classList.add("recorte"); };
-  img.onerror = () => { if (img.src.endsWith(".jpg")) img.src = base + ".png"; };
+  img.onload = () => { if (HP.p !== p) return; caja.appendChild(img); caja.insertAdjacentHTML("beforeend", etiqueta(base + ".jpg")); caja.hidden = false; };
   img.src = base + ".jpg";
 
   const modo = $("#hp-modo");
@@ -1464,16 +1572,24 @@ function pintarPedido() {
   $("#pd-enviar").disabled = !CONFIG.whatsapp;
 }
 function mensajePedido() {
-  const entrega = $("input[name=entrega]:checked").value;
+  const entrega = $("input[name=entrega]:checked").value, dom = entrega === "A domicilio";
   const nombre = $("#pd-nombre").value.trim(), dir = $("#pd-direccion").value.trim(), ref = $("#pd-referencia").value.trim(), nota = $("#pd-nota").value.trim();
-  const partes = ["Hola, quiero hacer un pedido:", ""];
-  PEDIDO.lineas.forEach(l => partes.push(`• ${l.cant} × ${l.nombre}${l.detalle ? " (" + l.detalle + ")" : ""}: ${pesos(l.precio * l.cant)}`));
-  partes.push("", `Total: ${pesos(total())}`, `Entrega: ${entrega}${entrega === "A domicilio" && dir ? " en " + dir : ""}`);
-  if (entrega === "A domicilio" && ref) partes.push(`Referencia: ${ref}`);
-  if (nombre) partes.push(`Nombre: ${nombre}`);
-  if (nota) partes.push(`Nota: ${nota}`);
-  return partes.join("\n");
+  const l = ["Hola 👋 Quiero hacer este pedido:", "", "🧾 *MI PEDIDO*"];
+  PEDIDO.lineas.forEach(x => {
+    l.push(`▪️ *${x.cant} × ${x.nombre}* — ${pesos(x.precio * x.cant)}`);
+    if (x.detalle) l.push(`      ↳ ${x.detalle}`);
+  });
+  l.push("", `💰 *Total: ${pesos(total())}*${dom ? " + envío" : ""}`, "");
+  l.push(dom ? "🛵 *A domicilio*" : "🏃 *Paso a recogerlo*");
+  if (dom && dir) l.push(`📍 *Dirección:* ${dir}`);
+  if (dom && ref) l.push(`🏠 *Referencia:* ${ref}`);
+  l.push(`🙋 *Nombre:* ${nombre}`);
+  if (nota) l.push(`📝 *Nota:* ${nota}`);
+  if (dom) l.push("", "¿Cuánto sería del envío? ¡Gracias! 🙌");
+  else l.push("", "¡Gracias! 🙌");
+  return l;
 }
+
 function enviarPedido() {
   if (!CONFIG.whatsapp || !PEDIDO.lineas.length) return;
   const dom = $("input[name=entrega]:checked").value === "A domicilio";
@@ -1481,7 +1597,7 @@ function enviarPedido() {
   if (!$("#pd-nombre").value.trim()) { aviso.hidden = false; aviso.textContent = "Escribe tu nombre para que sepamos de quién es el pedido."; $("#pd-nombre").focus(); return; }
   if (dom && !$("#pd-direccion").value.trim() && !$("#pd-referencia").value.trim()) { aviso.hidden = false; aviso.textContent = "Escribe la dirección o una referencia para llegar."; $("#pd-referencia").focus(); return; }
   aviso.hidden = true;
-  window.open(`https://wa.me/${CONFIG.whatsapp.replace(/\D/g, "")}?text=${encodeURIComponent(mensajePedido())}`, "_blank", "noopener");
+  abrirWhatsApp(mensajePedido());
 }
 
 /* ---------- Opiniones ---------- */
@@ -1528,7 +1644,7 @@ async function enviarOpinion(ev) {
     } catch (e) { aviso.className = "aviso aviso-falta"; aviso.textContent = "No se pudo enviar. Revisa tu conexión e inténtalo otra vez."; }
   } else if (CONFIG.whatsapp) {
     aviso.className = "aviso aviso-ok"; aviso.textContent = "Se abrirá WhatsApp con tu opinión. Se publicará cuando la revisemos.";
-    window.open(`https://wa.me/${CONFIG.whatsapp.replace(/\D/g, "")}?text=${encodeURIComponent(`Mi opinión sobre Antojitos Jehová Nissi:\n\n${texto}\n\n${nombre}`)}`, "_blank", "noopener");
+    abrirWhatsApp(["⭐ *Mi opinión sobre Antojitos Jehová Nissi*", "", `“${texto}”`, "", `— ${nombre}`]);
   }
 }
 
@@ -1545,7 +1661,7 @@ function cargarMapa() {
 function pintarFijos() {
   const tels = (lista) => lista.map(t => `<a class="telefono cifra" href="${telLink(t)}">${icono("i-tel")}${t}</a>`).join("");
   $("#tel-banquetes").innerHTML = tels(CONFIG.telefonosBanquetes);
-  $("#bq-fecha").min = new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+  $("#bq-fecha").min = hoyISO();
   $("#tel-pedidos").innerHTML = tels(CONFIG.telefonosPedidos);
   $("#llamar").href = telLink(CONFIG.telefonosPedidos[0]);
   $("#horario").innerHTML = CONFIG.horario ? esc(CONFIG.horario) : `<span>Días y horario:</span> <span class="pendiente">Pendiente</span>`;
@@ -1599,7 +1715,7 @@ function eventos() {
       clave: `${p.nombre}|${dos ? 2 : 1}|${guisos.join("+")}`,
       platillo: p.nombre,
       nombre: p.nombre + (dos ? " con dos guisos" : ""),
-      detalle: guisos.join(" y ") + (p.incluye && p.incluye !== "cada uno" ? ` · ${p.incluye}` : ""),
+      detalle: guisos.join(" y ") + (p.incluye && !["cada uno", "por pieza"].includes(p.incluye) ? ` · ${p.incluye}` : ""),
       precio: dos ? p.combinado_dos_guisos : p.precio,
       cant: HP.cant
     }, $(`.renglon-boton[data-platillo="${CSS.escape(p.nombre)}"] .renglon-mas`));
@@ -1609,6 +1725,7 @@ function eventos() {
   $("#pd-enviar").addEventListener("click", enviarPedido);
   $("#form-opinion").addEventListener("submit", enviarOpinion);
   $("#bq-form").addEventListener("submit", cotizarBanquete);
+  iniciarMenuBq();
   $("#bq-form").addEventListener("input", () => { $("#bq-aviso").hidden = true; });
   addEventListener("hashchange", () => irVista(false));
   addEventListener("resize", () => { moverIndicador(); if (chipActivo) { const c = chipActivo; chipActivo = null; marcarChip(c.dataset.ir); } }, { passive: true });
