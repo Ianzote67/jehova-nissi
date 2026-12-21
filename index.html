@@ -708,6 +708,7 @@ dialog.hoja::backdrop{background:rgba(20,23,28,.6);animation:aparece .3s ease-ou
         <div class="pie-telefonos" id="tel-pedidos"></div>
         <div class="pie-cierre">
           <p>Santo Domingo, municipio de Unión Juárez, Chiapas</p>
+          <p id="horario-pie" hidden></p>
           <p>Agradecemos su preferencia. Bendiciones.</p>
           <p class="versiculo">El Señor es mi estandarte. Éxodo 17:15</p>
         </div>
@@ -996,8 +997,8 @@ const CONFIG = {
   // Escríbelo con lada de México (52), sólo números.
   whatsapp: "525616660772",
 
-  // PENDIENTE: días y horario. Ejemplo: "Martes a domingo, 8:00 a 15:00"
-  horario: "",
+  // Días y horario de atención.
+  horario: "Viernes, sábado y domingo, de 6:00 p.m. a 10:30 p.m.",
 
   // Novedades del día ("Hoy tenemos"). Ejemplo: ["Pozole", "Agua de jamaica"]
   hoyTenemos: [],
@@ -1014,13 +1015,13 @@ const CONFIG = {
 /* Orden del menú. Los precios y guisos salen de menu.json.
    Para mover un platillo de sección, cambia su nombre de lista. color: amarilla, oscura o clara. */
 const ACOMODO = [
-  { titulo: "Antojitos", color: "amarilla", foto: "fotos/sopes.jpg", fotoAlt: "Sopes con lechuga, queso y jitomate", platillos: ["Huaraches", "Quesadillas", "Tlacoyos", "Sopes", "Gorditas", "Pambazos"] },
-  { titulo: "Tacos, flautas y más", chip: "Tacos y más", color: "oscura", foto: "fotos/tacos-suaves.jpg", fotoAlt: "Tacos de carne asada con cebolla y cilantro", platillos: ["Tacos suaves", "Tacos dorados", "Flautas", "Tostadas", "Empanadas"] },
+  { titulo: "Antojitos", color: "amarilla", foto: "fotos/pambazos.jpg", fotoAlt: "Pambazo con lechuga, crema y queso", platillos: ["Huaraches", "Quesadillas", "Tlacoyos", "Sopes", "Gorditas", "Pambazos"] },
+  { titulo: "Tacos, flautas y más", chip: "Tacos y más", color: "oscura", foto: "fotos/tacos-suaves.jpg", fotoAlt: "Taco con carne, piña, cebolla morada y cilantro", platillos: ["Tacos suaves", "Tacos dorados", "Flautas", "Tostadas", "Empanadas"] },
   { titulo: "Enchiladas", color: "clara", platillos: ["Enchiladas de mole", "Enchiladas suizas", "Enchiladas verdes"] }
 ];
 /* Fotos sacadas de internet (Pexels, uso libre). Llevan la etiqueta "Foto ilustrativa".
    Cuando tengas la foto propia del platillo, reemplaza el archivo y bórralo de esta lista. */
-const ILUSTRATIVAS = new Set(["fotos/sopes.jpg", "fotos/quesadillas.jpg", "fotos/tacos-dorados.jpg", "fotos/tacos-suaves.jpg"]);
+const ILUSTRATIVAS = new Set(["fotos/sopes.jpg", "fotos/quesadillas.jpg", "fotos/tacos-dorados.jpg"]);
 
 /* ===================================================================== */
 const $ = (s, r = document) => r.querySelector(s);
@@ -1667,6 +1668,7 @@ function pintarFijos() {
   $("#tel-pedidos").innerHTML = tels(CONFIG.telefonosPedidos);
   $("#llamar").href = telLink(CONFIG.telefonosPedidos[0]);
   $("#horario").innerHTML = CONFIG.horario ? esc(CONFIG.horario) : `<span>Días y horario:</span> <span class="pendiente">Pendiente</span>`;
+  if (CONFIG.horario) { $("#horario-pie").textContent = "Abrimos " + CONFIG.horario.charAt(0).toLowerCase() + CONFIG.horario.slice(1).replace(/\.?$/, "."); $("#horario-pie").hidden = false; }
   const { lat, lng, enlace } = CONFIG.ubicacion;
   $("#como-llegar").href = `https://www.google.com/maps/dir/?api=1&destination=${lat},${lng}`;
   $("#ver-mapa").href = enlace;
