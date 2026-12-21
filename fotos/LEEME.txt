@@ -7,8 +7,8 @@ Portada (las tres fotos pegadas del inicio):
   gorditas.jpg, enchiladas-verdes.jpg, platano-flameado.jpg
 
 Foto grande arriba de cada sección del menú:
-  sopes.jpg          Arriba de "Antojitos"
-  tacos-suaves.jpg   Arriba de "Tacos, flautas y más"
+  pambazos.jpg       Arriba de "Antojitos" (foto propia)
+  tacos-suaves.jpg   Arriba de "Tacos, flautas y más" (foto propia)
 
 Extras: platano-capeado.jpg y platano-flameado.jpg
 
@@ -20,11 +20,11 @@ Foto de cada platillo (se ve al tocar el platillo):
   Si un platillo no tiene foto, simplemente no se muestra.
 
 Fotos de internet (llevan la etiqueta "Foto ilustrativa"):
-  sopes.jpg, quesadillas.jpg, tacos-dorados.jpg, tacos-suaves.jpg
+  sopes.jpg, quesadillas.jpg, tacos-dorados.jpg
   Cuando tengas la foto propia, reemplaza el archivo y quítala de la lista
   ILUSTRATIVAS en index.html.
 
-Falta: foto propia de pambazos (la anterior se veía pixeleada y se guardó
-en la carpeta fotos-viejas).
+Fotos propias del dueño (2026-12-21): tacos-suaves.jpg y pambazos.jpg.
+Los originales están en fotos-nuevas (taco.webp y pambazo.webp).
 
 Tamaño recomendado: 1200 px de ancho, en .jpg.
