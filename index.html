@@ -115,6 +115,8 @@ a{color:inherit;text-underline-offset:.18em;text-decoration-thickness:.08em}
 
 /* ---------- Vistas ---------- */
 .vista{min-height:calc(100svh - var(--barra));padding-bottom:var(--abajo)}
+/* Que la burbuja del pedido no tape el último botón de la vista. */
+#vista-pedido,#vista-opiniones{padding-bottom:calc(var(--abajo) + 44px)}
 .vista.entra > *{animation:entra-vista .45s var(--salida) both}
 .vista.entra > *:nth-child(2){animation-delay:.04s}
 .vista.entra > *:nth-child(3){animation-delay:.08s}
@@ -1432,7 +1434,7 @@ function menuElegidoBq() {
   const p = BANQUETE.platos.find(x => x.nombre === elegidoBq("bq-plato"));
   if (!p) return [];
   const v = elegidoBq("bq-variante"), falta = "por elegir";
-  const plato = p.nombre + (p.incluye ? " " + p.incluye : "") + (v ? (p.junta ? `, ${p.junta} ${v}` : ` ${v.toLowerCase()}`) : p.opciones.length ? ` (${p.junta || "versión"} ${falta})` : "");
+  const plato = p.nombre + (p.incluye ? " " + p.incluye : "") + (v ? (p.junta ? `, ${p.junta} ${v.toLowerCase()}` : ` ${v.toLowerCase()}`) : p.opciones.length ? ` (${p.junta || "versión"} ${falta})` : "");
   const r = [["Plato principal", plato]];
   if (p.con) {
     const pasta = elegidoBq("bq-pasta"), salsa = elegidoBq("bq-salsa");
@@ -1697,8 +1699,13 @@ function eventos() {
       } else cambiarCant("bebida:" + nombre, -1);
       return;
     }
-    const m = e.target.closest("[data-mas]"); if (m) return cambiarCant(m.dataset.mas, 1);
-    const n = e.target.closest("[data-menos]"); if (n) return cambiarCant(n.dataset.menos, -1);
+    const m = e.target.closest("[data-mas]"), n = e.target.closest("[data-menos]");
+    if (m || n) {
+      const clave = (m || n).dataset[m ? "mas" : "menos"], tipo = m ? "mas" : "menos", conFoco = document.activeElement === (m || n);
+      cambiarCant(clave, m ? 1 : -1);
+      if (conFoco) ($(`[data-${tipo}="${CSS.escape(clave)}"]`) || (PEDIDO.lineas.length ? $("#pd-enviar") : $("#pd-vacio a"))).focus({ preventScroll: true });
+      return;
+    }
     const c = e.target.closest("[data-cerrar]"); if (c) c.closest("dialog").close();
   });
   $$("dialog").forEach(d => d.addEventListener("click", e => { if (e.target === d) d.close(); }));
@@ -1727,6 +1734,8 @@ function eventos() {
   $("#bq-form").addEventListener("submit", cotizarBanquete);
   iniciarMenuBq();
   $("#bq-form").addEventListener("input", () => { $("#bq-aviso").hidden = true; });
+  $("#pd-lleno").addEventListener("input", () => { $("#pd-aviso").hidden = true; });
+  $("#form-opinion").addEventListener("input", () => { $("#op-aviso").hidden = true; });
   addEventListener("hashchange", () => irVista(false));
   addEventListener("resize", () => { moverIndicador(); if (chipActivo) { const c = chipActivo; chipActivo = null; marcarChip(c.dataset.ir); } }, { passive: true });
 }
