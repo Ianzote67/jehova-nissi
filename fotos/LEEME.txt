@@ -4,7 +4,7 @@ Para cambiar una foto, guarda la nueva con el MISMO nombre en esta carpeta
 y borra la anterior.
 
 Portada (las tres fotos pegadas del inicio):
-  gorditas.jpg, enchiladas-verdes.jpg, platano-flameado.jpg
+  gorditas.jpg, portada-2.jpg, portada-3.jpg
 
 Foto grande arriba de cada sección del menú:
   pambazos.jpg       Arriba de "Antojitos" (foto propia)
